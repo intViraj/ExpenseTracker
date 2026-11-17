@@ -1,0 +1,257 @@
+/* ============================================================
+   assets/css/style.css
+   Personal Expense Tracker — Custom Styles
+   ============================================================ */
+
+/* ---- CSS Variables ---- */
+:root {
+    --sidebar-width: 240px;
+    --navbar-height: 56px;
+    --primary:   #0d6efd;
+    --success:   #198754;
+    --danger:    #dc3545;
+    --warning:   #ffc107;
+    --info:      #0dcaf0;
+    --purple:    #6610f2;
+    --bg-light:  #f4f6fb;
+    --text-muted: #6c757d;
+    --border-radius: 0.75rem;
+    --shadow-sm: 0 1px 4px rgba(0,0,0,.08);
+    --transition: 0.25s ease;
+}
+
+/* ---- Base ---- */
+*, *::before, *::after { box-sizing: border-box; }
+
+body {
+    font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+    background-color: var(--bg-light);
+    color: #212529;
+    min-height: 100vh;
+}
+
+/* ---- Auth Pages ---- */
+.auth-bg {
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+}
+
+.auth-bg .card {
+    border-radius: var(--border-radius);
+}
+
+.auth-icon-wrap {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 64px;
+    height: 64px;
+    background: rgba(13,110,253,.1);
+    border-radius: 50%;
+}
+
+/* ---- Navbar ---- */
+#topNavbar {
+    height: var(--navbar-height);
+    z-index: 1050;
+}
+
+/* ---- Sidebar ---- */
+.sidebar {
+    position: fixed;
+    top: var(--navbar-height);
+    left: 0;
+    width: var(--sidebar-width);
+    height: calc(100vh - var(--navbar-height));
+    overflow-y: auto;
+    background: #fff;
+    border-right: 1px solid #e9ecef;
+    z-index: 1040;
+    transition: transform var(--transition);
+}
+
+.sidebar .nav-link {
+    color: #495057;
+    border-radius: 0.5rem;
+    padding: 0.55rem 0.75rem;
+    margin-bottom: 2px;
+    font-size: 0.9rem;
+    transition: background var(--transition), color var(--transition);
+}
+
+.sidebar .nav-link:hover {
+    background: rgba(13,110,253,.08);
+    color: var(--primary);
+}
+
+.sidebar .nav-link.active {
+    background: rgba(13,110,253,.12);
+    color: var(--primary);
+    font-weight: 600;
+}
+
+.sidebar-header {
+    border-bottom: 1px solid #f0f0f0;
+}
+
+/* ---- Main Content ---- */
+.wrapper {
+    padding-top: var(--navbar-height);
+}
+
+.main-content {
+    margin-left: var(--sidebar-width);
+    min-height: calc(100vh - var(--navbar-height) - 40px);
+    transition: margin var(--transition);
+}
+
+/* ---- Footer ---- */
+.footer-bar {
+    margin-left: var(--sidebar-width);
+    transition: margin var(--transition);
+}
+
+/* ---- Summary Cards ---- */
+.summary-card {
+    border-radius: var(--border-radius) !important;
+    transition: transform 0.2s, box-shadow 0.2s;
+}
+
+.summary-card:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 20px rgba(0,0,0,.1) !important;
+}
+
+.summary-icon {
+    width: 44px;
+    height: 44px;
+    border-radius: 10px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.3rem;
+    flex-shrink: 0;
+}
+
+/* ---- Cards global ---- */
+.card {
+    border-radius: var(--border-radius) !important;
+}
+
+.card-header {
+    border-radius: var(--border-radius) var(--border-radius) 0 0 !important;
+}
+
+/* ---- Chart Containers ---- */
+.chart-container {
+    position: relative;
+    height: 260px;
+    width: 100%;
+}
+
+/* ---- Tables ---- */
+.table th {
+    font-size: 0.8rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    color: var(--text-muted);
+}
+
+.table td {
+    font-size: 0.9rem;
+    vertical-align: middle;
+}
+
+/* ---- Badges ---- */
+.badge {
+    font-weight: 500;
+    font-size: 0.75rem;
+    padding: 0.35em 0.6em;
+}
+
+/* ---- Profile Avatar ---- */
+.profile-avatar {
+    width: 80px;
+    height: 80px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, var(--primary), var(--purple));
+    color: #fff;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.8rem;
+    font-weight: 700;
+}
+
+/* ---- Type Toggle ---- */
+.type-toggle .btn {
+    font-weight: 600;
+}
+
+/* ---- Alerts ---- */
+.alert {
+    border-radius: 0.6rem;
+    font-size: 0.9rem;
+}
+
+/* ---- Progress bars ---- */
+.progress {
+    border-radius: 100px;
+}
+
+/* ---- Pagination ---- */
+.page-link {
+    border-radius: 0.4rem !important;
+    margin: 0 2px;
+    font-size: 0.85rem;
+}
+
+/* ============================================================
+   RESPONSIVE — Mobile adjustments
+   ============================================================ */
+@media (max-width: 991.98px) {
+    .sidebar {
+        transform: translateX(-100%);
+    }
+    .sidebar.show {
+        transform: translateX(0);
+        box-shadow: 4px 0 20px rgba(0,0,0,.15);
+    }
+    .main-content,
+    .footer-bar {
+        margin-left: 0 !important;
+    }
+}
+
+@media (max-width: 575.98px) {
+    .chart-container {
+        height: 220px;
+    }
+    .summary-card .card-body {
+        padding: 0.75rem;
+    }
+    h4.fw-bold { font-size: 1.1rem; }
+}
+
+/* ---- Sidebar Overlay (mobile) ---- */
+#sidebarOverlay {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background: rgba(0,0,0,.4);
+    z-index: 1035;
+}
+#sidebarOverlay.show { display: block; }
+
+/* ---- Smooth transitions ---- */
+a, button { transition: all 0.15s ease; }
+
+/* ---- Input focus glow ---- */
+.form-control:focus,
+.form-select:focus {
+    border-color: var(--primary);
+    box-shadow: 0 0 0 0.2rem rgba(13,110,253,.15);
+}
+
+/* ---- Text purple utility ---- */
+.text-purple { color: var(--purple) !important; }
